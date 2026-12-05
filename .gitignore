@@ -1,0 +1,33 @@
+# Maven build output
+target/
+
+# Compiled classes
+*.class
+
+# JVM crash dump
+hs_err_pid*.log
+replay_pid*.log
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config / secrets
+config.properties
+.env
+
+# Catatan belajar pribadi — bukan bagian deliverable
+belajar/
+
+# Archive
+*.zip
