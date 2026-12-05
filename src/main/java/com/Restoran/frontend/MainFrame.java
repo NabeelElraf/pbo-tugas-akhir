@@ -1,9 +1,12 @@
 package com.Restoran.frontend;
 
+import com.Restoran.backend.Controller.DashboardController;
 import com.Restoran.backend.Controller.MejaController;
 import com.Restoran.backend.Controller.PelangganController;
+import com.Restoran.backend.Repository.DashboardRepository;
 import com.Restoran.backend.Repository.MejaRepository;
 import com.Restoran.backend.Repository.PelangganRepository;
+import com.Restoran.backend.Service.DashboardService;
 import com.Restoran.backend.Service.MejaService;
 import com.Restoran.backend.Service.PelangganService;
 import com.Restoran.frontend.Panel.DashboardPanel;
@@ -52,8 +55,10 @@ public class MainFrame extends JFrame {
         MejaController mejaController = new MejaController(new MejaService(new MejaRepository()));
         PelangganController pelangganController = new PelangganController(
                 new PelangganService(new PelangganRepository()));
+        DashboardController dashboardController = new DashboardController(
+                new DashboardService(new DashboardRepository()));
 
-        DashboardPanel dashboardPanel = new DashboardPanel(pelangganController, mejaController);
+        DashboardPanel dashboardPanel = new DashboardPanel(dashboardController);
         MejaPanel mejaPanel = new MejaPanel(mejaController);
         PelangganPanel pelangganPanel = new PelangganPanel(pelangganController);
 
