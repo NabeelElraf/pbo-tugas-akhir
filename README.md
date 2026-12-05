@@ -95,10 +95,10 @@ mvn clean compile
 
 | Anggota | Bagian |
 |---|---|
-| Melvin | Fondasi project, `Main`, `MainFrame`, dashboard, database |
+| Melvin | Fondasi project (`CrudRepository`, `BaseRepository`), `Main`, `MainFrame`, dashboard, database, kontrak `ReservasiService` |
 | Nabeel | Modul Pelanggan |
 | Jeremy | Modul Meja |
-| Natha | Modul Reservasi |
+| Natha | Modul Reservasi (`ReservasiRepository`, `ReservasiServiceImpl`, `ReservasiController`, panel + form) |
 
 ## Catatan
 
