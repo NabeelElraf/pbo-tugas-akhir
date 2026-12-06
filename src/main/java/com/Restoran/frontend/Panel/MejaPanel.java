@@ -45,22 +45,34 @@ public class MejaPanel extends JPanel {
     }
 
     private void initKomponen() {
-        setLayout(new BorderLayout(0, 10));
-        setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        setLayout(new BorderLayout(0, 16));
+        setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
+        setBackground(new Color(247, 249, 252));    
 
         JLabel judul = new JLabel("Data Meja");
-        judul.setFont(judul.getFont().deriveFont(Font.BOLD, 20f));
+        judul.setFont(judul.getFont().deriveFont(Font.BOLD, 25f));
+        judul.setForeground(new Color(27, 42, 65));
 
         cmbFilter.addItem(SEMUA_TIPE);
         controller.ambilDaftarTipe().forEach(cmbFilter::addItem);
+        cmbFilter.setPreferredSize(new Dimension(140, cmbFilter.getPreferredSize().height));
         cmbFilter.addActionListener(e -> refreshData());
 
         JPanel filter = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         filter.add(new JLabel("Filter Tipe:"));
         filter.add(cmbFilter);
 
+        JLabel subjudul = new JLabel("Kelola daftar meja, kapasitas, dan tarif dasar restoran");
+        subjudul.setForeground(new Color(107, 119, 140));
+
+        JPanel teksJudul = new JPanel(new GridLayout(2, 1, 0, 2));
+        teksJudul.setOpaque(false);
+        teksJudul.add(judul);
+        teksJudul.add(subjudul);
+
         JPanel header = new JPanel(new BorderLayout());
-        header.add(judul, BorderLayout.WEST);
+        header.setOpaque(false);
+        header.add(teksJudul, BorderLayout.WEST);
         header.add(filter, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
@@ -87,7 +99,7 @@ public class MejaPanel extends JPanel {
         JButton btnTambah = new JButton("Tambah Meja");
         JButton btnEdit = new JButton("Edit Meja");
         JButton btnHapus = new JButton("Hapus Meja");
-        JButton btnRefresh = new JButton("Refresh");
+        JButton btnRefresh = new JButton("Muat Ulang");
         btnTambah.addActionListener(e -> tambahMeja());
         btnEdit.addActionListener(e -> editMeja());
         btnHapus.addActionListener(e -> hapusMeja());
