@@ -1,17 +1,13 @@
 package com.Restoran.frontend;
 
-import com.Restoran.backend.Controller.DashboardController;
-import com.Restoran.backend.Controller.MejaController;
-import com.Restoran.backend.Controller.PelangganController;
-import com.Restoran.backend.Repository.DashboardRepository;
-import com.Restoran.backend.Repository.MejaRepository;
-import com.Restoran.backend.Repository.PelangganRepository;
-import com.Restoran.backend.Service.DashboardService;
-import com.Restoran.backend.Service.MejaService;
-import com.Restoran.backend.Service.PelangganService;
-import com.Restoran.frontend.Panel.DashboardPanel;
-import com.Restoran.frontend.Panel.MejaPanel;
-import com.Restoran.frontend.Panel.PelangganPanel;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -23,14 +19,23 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.border.MatteBorder;
-import java.awt.BorderLayout;
-import java.awt.CardLayout;
-import java.awt.Color;
-import java.awt.Cursor;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.util.LinkedHashMap;
-import java.util.Map;
+
+import com.Restoran.backend.Controller.DashboardController;
+import com.Restoran.backend.Controller.MejaController;
+import com.Restoran.backend.Controller.PelangganController;
+import com.Restoran.backend.Controller.ReservasiController;
+import com.Restoran.backend.Repository.DashboardRepository;
+import com.Restoran.backend.Repository.MejaRepository;
+import com.Restoran.backend.Repository.PelangganRepository;
+import com.Restoran.backend.Repository.ReservasiRepository;
+import com.Restoran.backend.Service.DashboardService;
+import com.Restoran.backend.Service.MejaService;
+import com.Restoran.backend.Service.PelangganService;
+import com.Restoran.backend.Service.ReservasiServiceImpl;
+import com.Restoran.frontend.Panel.DashboardPanel;
+import com.Restoran.frontend.Panel.MejaPanel;
+import com.Restoran.frontend.Panel.PelangganPanel;
+import com.Restoran.frontend.Panel.ReservasiPanel;
 
 public class MainFrame extends JFrame {
     private static final Color NAVY = new Color(27, 42, 65);
@@ -57,17 +62,22 @@ public class MainFrame extends JFrame {
                 new PelangganService(new PelangganRepository()));
         DashboardController dashboardController = new DashboardController(
                 new DashboardService(new DashboardRepository()));
+        ReservasiController reservasiController = new ReservasiController(
+                new ReservasiServiceImpl(new ReservasiRepository(),
+                        new MejaRepository(), new PelangganRepository()));
 
         DashboardPanel dashboardPanel = new DashboardPanel(dashboardController);
-        MejaPanel mejaPanel = new MejaPanel(mejaController);
+        ReservasiPanel reservasiPanel = new ReservasiPanel(reservasiController);
         PelangganPanel pelangganPanel = new PelangganPanel(pelangganController);
+        MejaPanel mejaPanel = new MejaPanel(mejaController);
 
         navPanel.setLayout(new BoxLayout(navPanel, BoxLayout.Y_AXIS));
         navPanel.setOpaque(false);
 
         addMenu("dashboard", "Dashboard", dashboardPanel, dashboardPanel::muatData);
-        addMenu("meja", "Meja", mejaPanel, mejaPanel::refreshData);
+        addMenu("reservasi", "Reservasi", reservasiPanel, reservasiPanel::refreshData);
         addMenu("pelanggan", "Pelanggan", pelangganPanel, pelangganPanel::muatData);
+        addMenu("meja", "Meja", mejaPanel, mejaPanel::refreshData);
 
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(buildSidebar(), BorderLayout.WEST);
