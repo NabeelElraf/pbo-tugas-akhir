@@ -6,11 +6,17 @@ import com.Restoran.frontend.Dialog.FormPelanggan;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.sql.SQLException;
 import java.util.List;
 
 public class PelangganPanel extends JPanel {
+    private static final Color BACKGROUND = new Color(247, 249, 252);
+    private static final Color NAVY = new Color(25, 42, 86);
+
     private final PelangganController controller;
+    private final JLabel totalLabel = new JLabel("Total: 0 pelanggan");
     private final DefaultTableModel tableModel = new DefaultTableModel(
             new Object[]{"ID", "Nama", "Telepon", "Email", "Dibuat"}, 0) {
         @Override public boolean isCellEditable(int row, int column) { return false; }
@@ -20,20 +26,47 @@ public class PelangganPanel extends JPanel {
     public PelangganPanel(PelangganController controller) {
         if (controller == null) throw new IllegalArgumentException("Controller tidak boleh null.");
         this.controller = controller;
-        setLayout(new BorderLayout(8, 8));
-        add(new JLabel("Data Pelanggan"), BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
-        JButton tambah = new JButton("Tambah");
-        JButton ubah = new JButton("Edit");
-        JButton hapus = new JButton("Hapus");
+        setLayout(new BorderLayout(0, 18));
+        setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24));
+        setBackground(BACKGROUND);
+        JLabel title = new JLabel("Data Pelanggan");
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 25f));
+        title.setForeground(NAVY);
+        JLabel subtitle = new JLabel("Kelola informasi pelanggan restoran.");
+        subtitle.setForeground(new Color(105, 116, 133));
+        JPanel heading = new JPanel();
+        heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
+        heading.setOpaque(false);
+        heading.add(title); heading.add(Box.createVerticalStrut(5)); heading.add(subtitle);
+        add(heading, BorderLayout.NORTH);
+        table.setRowHeight(26);
+        table.setAutoCreateRowSorter(true);
+        table.setFillsViewportHeight(true);
+        table.getColumnModel().getColumn(0).setMaxWidth(70);
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBorder(BorderFactory.createLineBorder(new Color(222, 228, 236)));
+        add(scrollPane, BorderLayout.CENTER);
+        JButton tambah = new JButton("Tambah Pelanggan");
+        JButton ubah = new JButton("Edit Pelanggan");
+        JButton hapus = new JButton("Hapus Pelanggan");
         JButton muat = new JButton("Muat Ulang");
-        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        actions.setOpaque(false);
         actions.add(tambah); actions.add(ubah); actions.add(hapus); actions.add(muat);
-        add(actions, BorderLayout.SOUTH);
+        totalLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+        JPanel footer = new JPanel(new BorderLayout());
+        footer.setOpaque(false);
+        footer.add(actions, BorderLayout.WEST); footer.add(totalLabel, BorderLayout.EAST);
+        add(footer, BorderLayout.SOUTH);
         tambah.addActionListener(e -> tambahPelanggan());
         ubah.addActionListener(e -> ubahPelanggan());
         hapus.addActionListener(e -> hapusPelanggan());
         muat.addActionListener(e -> muatData());
+        table.addMouseListener(new MouseAdapter() {
+            @Override public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2 && SwingUtilities.isLeftMouseButton(e)) ubahPelanggan();
+            }
+        });
         muatData();
     }
 
@@ -43,6 +76,7 @@ public class PelangganPanel extends JPanel {
             tableModel.setRowCount(0);
             for (Pelanggan p : daftar) tableModel.addRow(new Object[]{
                     p.getId(), p.getNama(), p.getTelepon(), p.getEmail(), p.getDibuat()});
+            totalLabel.setText("Total: " + daftar.size() + " pelanggan");
         } catch (SQLException ex) { tampilError("Gagal memuat pelanggan", ex); }
     }
 
@@ -89,6 +123,8 @@ public class PelangganPanel extends JPanel {
     }
 
     private void tampilError(String pesan, Exception ex) {
-        JOptionPane.showMessageDialog(this, pesan + ": " + ex.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
+        int tipe = ex instanceof IllegalArgumentException
+                ? JOptionPane.WARNING_MESSAGE : JOptionPane.ERROR_MESSAGE;
+        JOptionPane.showMessageDialog(this, pesan + ": " + ex.getMessage(), "Kesalahan", tipe);
     }
 }
