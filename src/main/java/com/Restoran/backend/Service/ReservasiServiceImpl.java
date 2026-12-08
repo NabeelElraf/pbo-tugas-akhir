@@ -51,18 +51,6 @@ public class ReservasiServiceImpl implements ReservasiService {
     }
 
     @Override
-    public List<Reservasi> ambilByTanggal(LocalDate tanggal) {
-        if (tanggal == null) {
-            throw new IllegalArgumentException("Tanggal pencarian wajib diisi.");
-        }
-        try {
-            return reservasiRepository.findByTanggal(tanggal);
-        } catch (SQLException e) {
-            throw terjemahkan(e);
-        }
-    }
-
-    @Override
     public List<Reservasi> cari(String namaPelanggan, LocalDate tanggal) {
         try {
             return reservasiRepository.cari(namaPelanggan, tanggal);
@@ -175,7 +163,7 @@ public class ReservasiServiceImpl implements ReservasiService {
                             "Meja tersebut sudah dipesan pada rentang waktu yang dipilih. Silakan pilih meja atau waktu lain.");
                 }
                 int berubah = reservasiRepository.update(connection, reservasi);
-                if (berubah == 0 && !reservasiRepository.masihAktif(connection, reservasi.getId())) {
+                if (berubah == 0) {
                     throw new IllegalArgumentException(
                             "Reservasi tidak dapat diubah karena sudah selesai atau dibatalkan.");
                 }
@@ -211,26 +199,6 @@ public class ReservasiServiceImpl implements ReservasiService {
         } catch (SQLException e) {
             throw terjemahkan(e);
         }
-    }
-
-    @Override
-    public void hapus(int id) {
-        ubahStatus(id, STATUS_BATAL);
-    }
-
-    @Override
-    public double hitungBiaya(int mejaId, int jumlahOrang) {
-        if (jumlahOrang <= 0) {
-            throw new IllegalArgumentException("Jumlah orang harus lebih dari 0.");
-        }
-        Meja meja;
-        try {
-            meja = mejaRepository.findById(mejaId)
-                    .orElseThrow(() -> new IllegalArgumentException("Meja yang dipilih tidak ditemukan."));
-        } catch (SQLException e) {
-            throw terjemahkan(e);
-        }
-        return hitungBiaya(meja, jumlahOrang);
     }
 
     private double hitungBiaya(Meja meja, int jumlahOrang) {

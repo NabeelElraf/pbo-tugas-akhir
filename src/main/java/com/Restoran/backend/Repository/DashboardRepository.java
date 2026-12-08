@@ -1,9 +1,5 @@
 package com.Restoran.backend.Repository;
 
-import com.Restoran.backend.DatabaseConnection;
-import com.Restoran.backend.Model.DashboardRingkasan;
-import com.Restoran.backend.Model.Reservasi;
-
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -17,18 +13,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Pembacaan agregat untuk dashboard.
- *
- * <p>Tidak extends {@link BaseRepository} karena isinya bukan CRUD satu tabel:
- * semua angka dihitung di database lewat {@code COUNT}, {@code SUM}, dan
- * {@code GROUP BY}, sehingga tidak ada baris yang perlu di-{@code mapRow}.
- *
- * <p>Modul ini hanya membaca tabel milik modul lain, tidak pernah menulis.
- */
+import com.Restoran.backend.DatabaseConnection;
+import com.Restoran.backend.Model.DashboardRingkasan;
+import com.Restoran.backend.Model.Reservasi;
+
+
 public class DashboardRepository {
 
-    /** Semua angka tunggal diambil dalam satu perjalanan ke database. */
     private static final String SQL_RINGKASAN =
             "SELECT "
             + " (SELECT COUNT(*) FROM pelanggan) AS total_pelanggan,"

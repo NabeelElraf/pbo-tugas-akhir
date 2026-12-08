@@ -13,8 +13,6 @@ public interface ReservasiService {
 
     List<Reservasi> ambilSemua();
 
-    List<Reservasi> ambilByTanggal(LocalDate tanggal);
-
     List<Reservasi> cari(String namaPelanggan, LocalDate tanggal);
 
     Optional<Reservasi> ambilById(int id);
@@ -30,7 +28,4 @@ public interface ReservasiService {
 
     void ubahStatus(int id, String status);
 
-    void hapus(int id);
-
-    double hitungBiaya(int mejaId, int jumlahOrang);
 }

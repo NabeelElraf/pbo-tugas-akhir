@@ -114,7 +114,7 @@ public class ReservasiPanel extends JPanel {
         table.getColumnModel().getColumn(6).setMaxWidth(75);
         table.getColumnModel().getColumn(7).setMaxWidth(95);
         table.getColumnModel().getColumn(8).setCellRenderer(new RupiahRenderer());
-        table.getColumnModel().getColumn(9).setCellRenderer(new StatusRenderer());
+        table.getColumnModel().getColumn(10).setCellRenderer(new StatusRenderer());
         DefaultTableCellRenderer tengah = new DefaultTableCellRenderer();
         tengah.setHorizontalAlignment(SwingConstants.CENTER);
         table.getColumnModel().getColumn(0).setCellRenderer(tengah);

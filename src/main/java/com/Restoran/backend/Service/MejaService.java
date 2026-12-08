@@ -1,17 +1,14 @@
 package com.Restoran.backend.Service;
 
-import com.Restoran.backend.Model.Meja;
-import com.Restoran.backend.Repository.MejaRepository;
-
 import java.sql.SQLException;
 import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * IllegalArgumentException = kesalahan yang bisa diperbaiki pengguna (validasi, duplikat, FK).
- * IllegalStateException = kegagalan teknis database.
- */
+import com.Restoran.backend.Model.Meja;
+import com.Restoran.backend.Repository.MejaRepository;
+
+
 public class MejaService {
 
     private static final String TIDAK_DITEMUKAN = "Data meja tidak ditemukan. Silakan refresh data.";

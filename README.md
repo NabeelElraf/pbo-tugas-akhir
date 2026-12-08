@@ -1,6 +1,6 @@
 # Sistem Reservasi Restoran
 
-Aplikasi desktop Java untuk mengelola data pelanggan dan meja restoran.
+Aplikasi desktop Java untuk mengelola data pelanggan, meja, dan reservasi restoran.
 Tugas akhir mata kuliah Pemrograman Berorientasi Objek (PBO).
 
 ## Fitur
@@ -8,7 +8,9 @@ Tugas akhir mata kuliah Pemrograman Berorientasi Objek (PBO).
 - **Dashboard** — ringkasan jumlah pelanggan dan meja yang tersimpan di database.
 - **Data Pelanggan** — lihat, tambah, ubah, dan hapus pelanggan.
 - **Data Meja** — lihat, tambah, ubah, dan hapus meja, dengan filter berdasarkan tipe.
-- **Reservasi** — dalam pengembangan.
+- **Reservasi** — tambah, ubah, dan batalkan reservasi; cari berdasarkan nama
+  pelanggan atau tanggal; cek meja yang tersedia pada jam tertentu; kode booking
+  dan biaya layanan dihitung otomatis.
 
 ## Teknologi
 
@@ -29,13 +31,13 @@ src/main/java/com/Restoran/
 ├── backend/
 │   ├── DatabaseConnection.java
 │   ├── TestKoneksiDatabase.java
-│   ├── Model/                 bentuk data (Meja, Pelanggan)
+│   ├── Model/                 bentuk data (Meja, Pelanggan, Reservasi)
 │   ├── Repository/            query SQL
 │   ├── Service/               validasi dan aturan bisnis
 │   └── Controller/            penghubung GUI dengan Service
 └── frontend/
     ├── MainFrame.java         jendela utama + sidebar
-    ├── Panel/                 halaman Dashboard, Meja, Pelanggan
+    ├── Panel/                 halaman Dashboard, Reservasi, Meja, Pelanggan
     └── Dialog/                form tambah/ubah data
 ```
 

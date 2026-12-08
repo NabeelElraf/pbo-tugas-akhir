@@ -65,11 +65,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
                 statement -> statement.setInt(1, id));
     }
 
-    public List<Reservasi> findByTanggal(LocalDate tanggal) throws SQLException {
-        return queryList(SELECT_JOIN + " WHERE r.tanggal = ? ORDER BY r.jam_mulai, r.id",
-                statement -> statement.setDate(1, Date.valueOf(tanggal)));
-    }
-
     public List<Reservasi> cari(String namaPelanggan, LocalDate tanggal) throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_JOIN).append(" WHERE 1 = 1");
         List<Object> parameter = new ArrayList<>();
@@ -225,20 +220,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         }
     }
 
-    public boolean masihAktif(Connection connection, int id) throws SQLException {
-        String sql = "SELECT status FROM reservasi WHERE id = ? FOR UPDATE";
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, id);
-            try (ResultSet rs = statement.executeQuery()) {
-                if (!rs.next()) {
-                    return false;
-                }
-                String status = rs.getString("status");
-                return !"Selesai".equals(status) && !"Batal".equals(status);
-            }
-        }
-    }
-
     public int update(Connection connection, Reservasi data) throws SQLException {
         String sql = "UPDATE reservasi SET pelanggan_id = ?, meja_id = ?, tanggal = ?, "
                 + "jam_mulai = ?, durasi_menit = ?, jumlah_orang = ?, status = ?, "
@@ -284,9 +265,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
 
     @Override
     public int delete(int id) throws SQLException {
-        return executeUpdate(
-                "UPDATE reservasi SET status = 'Batal' "
-                        + "WHERE id = ? AND status NOT IN ('Selesai', 'Batal')",
-                statement -> statement.setInt(1, id));
+        return updateStatus(id, "Batal");
     }
 }

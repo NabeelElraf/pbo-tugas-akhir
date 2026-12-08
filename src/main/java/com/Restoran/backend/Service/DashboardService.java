@@ -1,16 +1,10 @@
 package com.Restoran.backend.Service;
 
+import java.sql.SQLException;
+
 import com.Restoran.backend.Model.DashboardRingkasan;
 import com.Restoran.backend.Repository.DashboardRepository;
 
-import java.sql.SQLException;
-
-/**
- * Sumber data dashboard.
- *
- * <p>Hanya membaca; seluruh perhitungan dilakukan oleh query agregat di
- * {@link DashboardRepository}.
- */
 public class DashboardService {
 
     private final DashboardRepository repository;

@@ -7,13 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Hasil satu kali pembacaan dashboard.
- *
- * <p>Bukan tabel di database: seluruh isinya dihitung lewat query agregat
- * ({@code COUNT}, {@code SUM}, {@code GROUP BY}) sehingga tidak perlu memuat
- * seluruh baris ke memori.
- */
+
 public class DashboardRingkasan {
 
     private int totalPelanggan;
@@ -63,7 +57,6 @@ public class DashboardRingkasan {
     public LocalDateTime getDimuat() { return dimuat; }
     public void setDimuat(LocalDateTime dimuat) { this.dimuat = dimuat; }
 
-    /** Satu baris tabel "Reservasi hari ini". */
     public static class BarisReservasi {
 
         private final String kodeBooking;
@@ -73,8 +66,7 @@ public class DashboardRingkasan {
         private final int durasiMenit;
         private final String status;
 
-        public BarisReservasi(String kodeBooking, String namaPelanggan, String nomorMeja,
-                              LocalTime jamMulai, int durasiMenit, String status) {
+        public BarisReservasi(String kodeBooking, String namaPelanggan, String nomorMeja, LocalTime jamMulai, int durasiMenit, String status) {
             this.kodeBooking = kodeBooking;
             this.namaPelanggan = namaPelanggan;
             this.nomorMeja = nomorMeja;
