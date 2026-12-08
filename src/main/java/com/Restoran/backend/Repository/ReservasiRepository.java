@@ -17,7 +17,6 @@ import java.util.Optional;
 import com.Restoran.backend.Model.Meja;
 import com.Restoran.backend.Model.Reservasi;
 
-/** Repository khusus query tabel reservasi dan query meja yang tersedia. */
 public class ReservasiRepository extends BaseRepository<Reservasi> {
 
     private static final String SELECT_JOIN =
@@ -71,7 +70,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
                 statement -> statement.setDate(1, Date.valueOf(tanggal)));
     }
 
-    /** Pencarian opsional berdasarkan nama pelanggan dan/atau tanggal. */
     public List<Reservasi> cari(String namaPelanggan, LocalDate tanggal) throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_JOIN).append(" WHERE 1 = 1");
         List<Object> parameter = new ArrayList<>();
@@ -98,11 +96,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         });
     }
 
-    /**
-     * Mencari meja yang kapasitasnya cukup dan tidak memiliki reservasi bentrok.
-     * reservasiId dipakai saat edit agar reservasi yang sedang diedit tidak
-     * dianggap sebagai jadwal bentrok dengan dirinya sendiri.
-     */
     public List<Meja> findMejaTersedia(LocalDate tanggal, LocalTime jamMulai,
                                        int durasiMenit, int jumlahOrang,
                                        int reservasiId) throws SQLException {
@@ -141,12 +134,10 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         return hasil;
     }
 
-    /** Membuka koneksi yang akan dikelola sebagai satu transaksi oleh Service. */
     public Connection bukaKoneksiTransaksi() throws SQLException {
         return getConnection();
     }
 
-    /** Mengunci baris meja agar dua proses simpan tidak meloloskan jadwal bentrok. */
     public boolean kunciMeja(Connection connection, int mejaId) throws SQLException {
         String sql = "SELECT id FROM meja WHERE id = ? FOR UPDATE";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -157,7 +148,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         }
     }
 
-    /** Mengecek bentrok menggunakan koneksi transaksi yang sama. */
     public boolean adaBentrok(Connection connection, int mejaId, LocalDate tanggal,
                               LocalTime jamMulai, int durasiMenit,
                               int reservasiYangDiabaikan) throws SQLException {
@@ -179,7 +169,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         }
     }
 
-    /** Implementasi kontrak CRUD untuk insert biasa. */
     @Override
     public void insert(Reservasi data) throws SQLException {
         String sql = "INSERT INTO reservasi "
@@ -200,7 +189,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         });
     }
 
-    /** Implementasi kontrak CRUD untuk update biasa. */
     @Override
     public int update(Reservasi data) throws SQLException {
         String sql = "UPDATE reservasi SET pelanggan_id = ?, meja_id = ?, tanggal = ?, "
@@ -220,7 +208,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         });
     }
 
-    /** INSERT di dalam transaksi yang sedang dikelola Service. */
     public void insert(Connection connection, Reservasi data) throws SQLException {
         String sql = "INSERT INTO reservasi "
                 + "(kode_booking, pelanggan_id, meja_id, tanggal, jam_mulai, "
@@ -238,7 +225,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         }
     }
 
-    /** Memastikan reservasi masih aktif di dalam transaksi yang sama. */
     public boolean masihAktif(Connection connection, int id) throws SQLException {
         String sql = "SELECT status FROM reservasi WHERE id = ? FOR UPDATE";
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -253,7 +239,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
         }
     }
 
-    /** UPDATE di dalam transaksi yang sedang dikelola Service. */
     public int update(Connection connection, Reservasi data) throws SQLException {
         String sql = "UPDATE reservasi SET pelanggan_id = ?, meja_id = ?, tanggal = ?, "
                 + "jam_mulai = ?, durasi_menit = ?, jumlah_orang = ?, status = ?, "
@@ -297,7 +282,6 @@ public class ReservasiRepository extends BaseRepository<Reservasi> {
                 });
     }
 
-    /** Delete pada modul reservasi adalah soft delete: status menjadi Batal. */
     @Override
     public int delete(int id) throws SQLException {
         return executeUpdate(
