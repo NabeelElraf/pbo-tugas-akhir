@@ -23,7 +23,7 @@ public class PelangganPanel extends JPanel {
     };
     private final JTable table = new JTable(tableModel);
 
-    public PelangganPanel(PelangganController controller) {
+    public PelangganPanel(PelangganController controller) { //Constructor untuk menerima Controller.
         if (controller == null) throw new IllegalArgumentException("Controller tidak boleh null.");
         this.controller = controller;
         setLayout(new BorderLayout(0, 18));
@@ -78,7 +78,7 @@ public class PelangganPanel extends JPanel {
                     p.getId(), p.getNama(), p.getTelepon(), p.getEmail(), p.getDibuat()});
             totalLabel.setText("Total: " + daftar.size() + " pelanggan");
         } catch (SQLException ex) { tampilError("Gagal memuat pelanggan", ex); }
-    }
+    }// Meminta daftar pelanggan lewat Controller, mengosongkan baris tabel lama, menambahkan baris baru, lalu memperbarui label jumlah pelanggan
 
     private void tambahPelanggan() {
         FormPelanggan form = new FormPelanggan(SwingUtilities.getWindowAncestor(this), null);
@@ -86,7 +86,7 @@ public class PelangganPanel extends JPanel {
         if (!form.isSubmitted()) return;
         try { controller.tambah(form.getNama(), form.getTelepon(), form.getEmail()); muatData(); }
         catch (SQLException | IllegalArgumentException ex) { tampilError("Gagal menambah pelanggan", ex); }
-    }
+    }//Membuka FormPelanggan kosong. Jika pengguna menekan Simpan, Panel mengambil nilainya, memanggil controller.tambah(...), lalu memuat ulang data.
 
     private void ubahPelanggan() {
         Pelanggan p = pilihan();
@@ -96,7 +96,7 @@ public class PelangganPanel extends JPanel {
         if (!form.isSubmitted()) return;
         try { controller.ubah(p.getId(), form.getNama(), form.getTelepon(), form.getEmail()); muatData(); }
         catch (SQLException | IllegalArgumentException ex) { tampilError("Gagal mengubah pelanggan", ex); }
-    }
+    }//Memanggil pilihan() untuk mendapatkan pelanggan yang dipilih. Jika ada, membuka form berisi data lama. Jika disimpan, Panel memanggil controller.ubah(...), lalu memuat ulang data.
 
     private void hapusPelanggan() {
         Pelanggan p = pilihan();
@@ -108,7 +108,7 @@ public class PelangganPanel extends JPanel {
         catch (SQLException ex) {
             tampilError("Gagal menghapus pelanggan. Pastikan pelanggan tidak memiliki reservasi", ex);
         } catch (IllegalArgumentException ex) { tampilError("Gagal menghapus pelanggan", ex); }
-    }
+    }//Memanggil pilihan(), menampilkan konfirmasi, dan hanya menghapus jika pengguna memilih Ya. Setelah berhasil, Panel memuat ulang data. Jika gagal, Panel menampilkan pesan kesalahan.
 
     private Pelanggan pilihan() {
         int selected = table.getSelectedRow();
@@ -120,11 +120,11 @@ public class PelangganPanel extends JPanel {
         return new Pelanggan((Integer) tableModel.getValueAt(row, 0),
                 (String) tableModel.getValueAt(row, 1), (String) tableModel.getValueAt(row, 2),
                 (String) tableModel.getValueAt(row, 3), null);
-    }
+    }//Membaca baris pelanggan yang dipilih. Jika tidak ada baris yang dipilih, menampilkan pesan dan mengembalikan null.
 
     private void tampilError(String pesan, Exception ex) {
         int tipe = ex instanceof IllegalArgumentException
                 ? JOptionPane.WARNING_MESSAGE : JOptionPane.ERROR_MESSAGE;
         JOptionPane.showMessageDialog(this, pesan + ": " + ex.getMessage(), "Kesalahan", tipe);
-    }
+    }//Menampilkan pesan kesalahan. Jika exception-nya IllegalArgumentException, dialog memakai tipe warning; exception lainnya memakai tipe error.
 }
